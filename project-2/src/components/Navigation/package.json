@@ -1,0 +1,30 @@
+{
+  "name": "Navigation",
+  "version": "1.0.0",
+  "description": "Exported Framer components: Navigation",
+  "type": "module",
+  "main": "Navigation.js",
+  "types": "Navigation.d.ts",
+  "exports": {
+    ".": {
+      "import": "./Navigation.js",
+      "types": "./Navigation.d.ts"
+    },
+    "./Navigation": {
+      "import": "./Navigation.js",
+      "types": "./Navigation.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "framer-motion": ">=10.0.0"
+  },
+  "keywords": [
+    "framer",
+    "react",
+    "components",
+    "exported"
+  ],
+  "license": "MIT"
+}

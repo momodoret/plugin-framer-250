@@ -1,0 +1,80 @@
+/* Project 2 — page composition layout.
+   The section components are self-contained Framer exports; this file only
+   positions them (centred column, fixed nav + island) to match the site. */
+
+.fermo-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  background: #ffffff;
+}
+
+/* Fixed floating navigation. The expanded side nav (~116px) only has room to
+   clear the centred column from 1440px up; below that the export's mobile
+   variant (a bottom icon bar) is used and pinned to the bottom centre. */
+.fermo-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  top: auto;
+  transform: translateX(-50%);
+  z-index: 60;
+}
+@media (min-width: 1440px) {
+  .fermo-nav {
+    left: 0;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* Fixed dynamic-island, horizontally centred at the top */
+.fermo-island {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+}
+
+/* Centred single content column */
+.fermo-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 168px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+.fermo-section { width: 100%; display: flex; flex-direction: column; }
+.fermo-divider { width: 100%; }
+.fermo-footer { width: 100%; }
+
+/* Widen the Hero + Experience rich-text blocks (capped at 600px in the
+   exported components) so the copy stays on single lines, matching the
+   reference screenshots. App-level override only — component files untouched. */
+.fermo-content .framer-k04cgy,
+.fermo-content .framer-1y6tl64,
+.fermo-content .framer-7013xh,
+.fermo-content .framer-1p6oayq,
+.fermo-content .framer-15yhxy7,
+.fermo-content .framer-pbcmpd,
+.fermo-content .framer-snjb5h,
+.fermo-content .framer-lkj8lb { max-width: 900px !important; }
+
+/* Navigation: this export renders the full navigation (labels + numbers)
+   at the left edge — a valid default of the source design. Its hover-driven
+   collapse to a numbers-only pill is a Framer gesture the exported runtime
+   does not reproduce, and the collapsed numbers are not emitted as a separate
+   node, so the full nav is kept (clean and faithful to the hover state). */
+
+/* Responsive */
+@media (max-width: 767.98px) {
+  .fermo-content { padding: 132px 20px 32px; gap: 32px; }
+}
