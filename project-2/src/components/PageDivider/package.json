@@ -1,0 +1,30 @@
+{
+  "name": "Page Divider",
+  "version": "1.0.0",
+  "description": "Exported Framer components: Page",
+  "type": "module",
+  "main": "Page.js",
+  "types": "Page.d.ts",
+  "exports": {
+    ".": {
+      "import": "./Page.js",
+      "types": "./Page.d.ts"
+    },
+    "./Page": {
+      "import": "./Page.js",
+      "types": "./Page.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "framer-motion": ">=10.0.0"
+  },
+  "keywords": [
+    "framer",
+    "react",
+    "components",
+    "exported"
+  ],
+  "license": "MIT"
+}
