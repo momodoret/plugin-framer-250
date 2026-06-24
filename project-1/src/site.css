@@ -1,0 +1,196 @@
+/* ============================================================
+   Project 1 — Fermo Portfolio assembled from Unframer components
+   Page-level layout + the Hero / Experience section typography
+   (these two sections are page content in Framer, not components,
+   so they are rebuilt here using the exact Framer design spec).
+   The Unframer components in ./framer are never modified.
+   ============================================================ */
+
+/* Responsive root font-size — mirrors the published Framer site:
+   desktop/tablet 16px, large-desktop & mobile 18px. The text
+   presets multiply this by 1.1 (≈20px on large desktop). */
+:root { font-size: 100%; }
+@media (min-width: 1480px) { :root { font-size: 112.5%; } }
+@media (max-width: 767.98px) { :root { font-size: 112.5%; } }
+
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--token-b1267501-1441-4eeb-b00f-1f97d88a1f91, rgb(255, 255, 255));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Page shell ------------------------------------------------ */
+.fermo-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Fixed floating navigation, vertically centred on the left edge.
+   The Unframer component renders its slide-out label panel expanded at
+   rest (a Framer hover-gesture that the runtime doesn't collapse), so we
+   keep the collapsed numbers pill by default and reveal the labels on
+   hover — matching the live site's default state. */
+.fermo-nav {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  transition: transform .4s cubic-bezier(.4, 0, .2, 1);
+}
+.fermo-nav .framer-4e96dx {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.fermo-nav:hover {
+  transform: translateY(-50%) translateX(84px);
+}
+.fermo-nav:hover .framer-4e96dx {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Fixed dynamic-island, horizontally centred at the top */
+.fermo-island {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+}
+
+/* Centred single content column */
+.fermo-content {
+  width: 100%;
+  max-width: var(--fermo-col, 1000px);
+  margin: 0 auto;
+  padding: 168px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+/* ---- Shared Framer text rendering ------------------------------ */
+.ftext {
+  font-family: "Inter Variable", "Inter", "Inter Placeholder", sans-serif;
+  font-feature-settings: "cv01" on, "zero" on;
+  letter-spacing: -0.04em;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  word-wrap: break-word;
+}
+/* Heading preset (1f5qgae): black, tight leading */
+.ftext--title {
+  font-size: 1.1rem;
+  line-height: 1.2em;
+  font-weight: 500;
+  color: var(--token-a8ff9d6c-5d23-49d8-9264-3793f030258f, rgb(5, 5, 5));
+}
+/* Body preset (1dmyc7q): 60% black, relaxed leading */
+.ftext--body {
+  font-size: 1.1rem;
+  line-height: 1.4em;
+  font-weight: 500;
+  color: var(--token-2b7faeed-e911-4f62-8cb0-d9e5a8605d16, rgba(5, 5, 5, 0.6));
+}
+/* desktop + tablet use the *1 multiplier (no 1.1 bump) */
+@media (min-width: 810px) and (max-width: 1479.98px) {
+  .ftext--title, .ftext--body { font-size: 1rem; }
+}
+.ftext--ink { color: var(--token-a8ff9d6c-5d23-49d8-9264-3793f030258f, rgb(5, 5, 5)); }
+
+/* Highlighted inline link chip (preset 1s8kvuv) */
+.fchip {
+  color: var(--token-a8ff9d6c-5d23-49d8-9264-3793f030258f, rgb(5, 5, 5));
+  background-color: var(--token-9a5db63e-5e24-4d67-8f54-689f8c2c7dca, rgb(230, 230, 230));
+  border-radius: 6px;
+  padding: 0 4px;
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color .4s cubic-bezier(.12,.23,.5,1), background-color .4s cubic-bezier(.12,.23,.5,1);
+}
+
+/* ---- Hero ------------------------------------------------------ */
+.fermo-hero { display: flex; flex-direction: column; gap: 32px; }
+.fermo-hero__text { display: flex; flex-direction: column; gap: 16px; }
+.fermo-hero__group { display: flex; flex-direction: column; gap: 0; }
+.fermo-line {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+/* inline hero icons */
+.fermo-ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--token-a8ff9d6c-5d23-49d8-9264-3793f030258f, rgb(5, 5, 5));
+}
+.fermo-cta { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Outline (Secondary) button: the Framer variant's text-colour override
+   doesn't propagate through the runtime, so the label inherits the solid
+   button's white. Force the documented secondary colour. */
+.fermo-btn--secondary .framer-text,
+.fermo-btn--secondary .framer-text p {
+  color: var(--token-2b7faeed-e911-4f62-8cb0-d9e5a8605d16, rgba(5, 5, 5, 0.6)) !important;
+  --framer-text-color: var(--token-2b7faeed-e911-4f62-8cb0-d9e5a8605d16, rgba(5, 5, 5, 0.6)) !important;
+}
+
+/* ---- Experience ------------------------------------------------ */
+.fermo-exp { display: flex; flex-direction: column; gap: 24px; }
+.fermo-exp__text { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---- Works ----------------------------------------------------- */
+.fermo-works { display: flex; flex-direction: column; gap: 24px; position: relative; }
+.fermo-works__head {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fermo-works__disclaimer {
+  font-size: 0.88rem;
+  line-height: 1em;
+  text-align: right;
+  color: var(--token-62689a45-76df-41c7-8fe5-84989f52cf65, rgba(5, 5, 5, 0.4));
+}
+.fermo-works__list { display: flex; flex-direction: column; gap: 24px; }
+/* The mac-mockup component renders at its natural 640px canvas width.
+   Scale it to fill the content column to match the reference screenshots. */
+.fermo-device { display: flex; justify-content: center; width: 100%; }
+.fermo-device > * { zoom: 1.5; }
+
+/* divider keeps full column width */
+.fermo-divider { width: 100%; }
+
+/* ---- Footer wrapper ------------------------------------------- */
+.fermo-footer { width: 100%; margin-top: 8px; }
+
+/* ---- Responsive ------------------------------------------------ */
+/* Reserve room for the left nav pill when the centred margin is too
+   small to clear it (between tablet and mid-desktop). */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .fermo-content { padding-left: 64px; padding-right: 24px; }
+}
+
+@media (max-width: 767.98px) {
+  .fermo-content { padding: 132px 20px 32px; gap: 32px; }
+  .fermo-nav { left: 50%; top: auto; bottom: 20px; transform: translateX(-50%); }
+  .fermo-nav:hover { transform: translateX(-50%); }
+  .fermo-works__head { flex-direction: column; }
+  .fermo-works__disclaimer { text-align: left; }
+}
